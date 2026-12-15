@@ -1,0 +1,237 @@
+{
+  "汾河": {
+    "length_km": 713,
+    "source": "山西宁武县管涔山",
+    "mouth": "山西万荣入黄河",
+    "basin_km2": 39721,
+    "note": "山西母亲河。"
+  },
+  "图们江": {
+    "length_km": 525,
+    "source": "长白山",
+    "mouth": "日本海",
+    "basin_km2": 33000,
+    "note": "中朝界河。"
+  },
+  "长江": {
+    "length_km": 6300,
+    "source": "唐古拉山脉各拉丹冬峰（沱沱河）",
+    "mouth": "东海（上海）",
+    "source_elev_m": 5400,
+    "mouth_elev_m": 0,
+    "avg_discharge_m3s": 30166,
+    "basin_km2": 1800000,
+    "note": "中国第一长河，世界第三长河。"
+  },
+  "珠江": {
+    "length_km": 2320,
+    "source": "云南曲靖马雄山（南盘江）",
+    "mouth": "南海（珠江口）",
+    "source_elev_m": 2440,
+    "mouth_elev_m": 0,
+    "avg_discharge_m3s": 10524,
+    "basin_km2": 453690,
+    "note": "中国南方最大水系；西江—珠江为干流。"
+  },
+  "怒江": {
+    "length_km": 2013,
+    "length_note": "中国境内",
+    "source": "唐古拉山南麓",
+    "mouth": "安达曼海（经萨尔温江）",
+    "basin_km2": 137000,
+    "basin_note": "中国境内",
+    "note": "出境后称萨尔温江。"
+  },
+  "塔里木河": {
+    "length_km": 2176,
+    "source": "新疆天山南麓与昆仑山北麓（阿克苏河、叶尔羌河、和田河汇流）",
+    "mouth": "台特玛湖",
+    "basin_km2": 1020000,
+    "note": "中国最长内流河。"
+  },
+  "辽河": {
+    "length_km": 1345,
+    "source": "河北平泉七老图山",
+    "mouth": "渤海辽东湾",
+    "basin_km2": 219000,
+    "note": "东北地区南部最大河流。"
+  },
+  "汉江": {
+    "length_km": 1577,
+    "source": "陕西宁强县嶓冢山",
+    "mouth": "湖北武汉入长江",
+    "basin_km2": 159000,
+    "note": "长江最大支流。"
+  },
+  "赣江": {
+    "length_km": 766,
+    "source": "江西石城（武夷山西麓）",
+    "mouth": "鄱阳湖",
+    "basin_km2": 83500
+  },
+  "大渡河": {
+    "length_km": 1042,
+    "source": "青海久治县果洛山",
+    "mouth": "乐山入岷江",
+    "basin_km2": 77476
+  },
+  "额尔齐斯河": {
+    "length_km": 546,
+    "length_note": "中国境内",
+    "source": "新疆阿尔泰山南麓",
+    "mouth": "北冰洋（经鄂毕河）",
+    "basin_km2": 1643000,
+    "basin_note": "全流域",
+    "note": "中国唯一流入北冰洋的河流。"
+  },
+  "雅鲁藏布江": {
+    "length_km": 2057,
+    "length_note": "中国境内",
+    "source": "喜马拉雅山北麓杰马央宗冰川",
+    "mouth": "孟加拉湾（经布拉马普特拉河）",
+    "basin_km2": 240000,
+    "basin_note": "中国境内",
+    "note": "世界上海拔最高的大河之一。"
+  },
+  "澜沧江": {
+    "length_km": 2161,
+    "length_note": "中国境内",
+    "source": "青海省杂多县唐古拉山北麓",
+    "mouth": "南海（经湄公河）",
+    "basin_km2": 164000,
+    "basin_note": "中国境内",
+    "note": "出境后称湄公河。"
+  },
+  "松花江": {
+    "length_km": 1927,
+    "source": "长白山天池",
+    "mouth": "黑龙江",
+    "source_elev_m": 2189,
+    "avg_discharge_m3s": 2470,
+    "basin_km2": 557180,
+    "note": "黑龙江最大支流，中国七大河之一。"
+  },
+  "岷江": {
+    "length_km": 735,
+    "source": "四川松潘县岷山南麓",
+    "mouth": "宜宾入长江",
+    "basin_km2": 135000,
+    "note": "长江上游重要支流，都江堰所在。"
+  },
+  "伊犁河": {
+    "length_km": 442,
+    "length_note": "中国境内",
+    "source": "新疆天山",
+    "mouth": "哈萨克斯坦巴尔喀什湖",
+    "basin_km2": 151000,
+    "basin_note": "全流域",
+    "note": "中国境内长约 442 km，水量丰富。"
+  },
+  "永定河": {
+    "length_km": 747,
+    "source": "山西宁武管涔山（桑干河）与内蒙古兴和（洋河）",
+    "mouth": "天津入海河",
+    "basin_km2": 47016,
+    "note": "北京母亲河；上游桑干河、洋河汇合后称永定河。"
+  },
+  "乌江": {
+    "length_km": 1037,
+    "source": "贵州威宁乌蒙山",
+    "mouth": "重庆涪陵入长江",
+    "basin_km2": 87920
+  },
+  "湘江": {
+    "length_km": 948,
+    "source": "广西兴安县海洋山",
+    "mouth": "洞庭湖",
+    "basin_km2": 94721
+  },
+  "淮河": {
+    "length_km": 1000,
+    "source": "河南桐柏山太白顶",
+    "mouth": "洪泽湖—长江",
+    "basin_km2": 270000,
+    "note": "秦岭—淮河是中国南北地理分界线。"
+  },
+  "闽江": {
+    "length_km": 562,
+    "source": "福建建宁",
+    "mouth": "东海",
+    "basin_km2": 60992,
+    "note": "福建最大河流。"
+  },
+  "嘉陵江": {
+    "length_km": 1119,
+    "source": "陕西凤县秦岭",
+    "mouth": "重庆入长江",
+    "basin_km2": 160000
+  },
+  "雅砻江": {
+    "length_km": 1571,
+    "source": "青海巴颜喀拉山南麓",
+    "mouth": "攀枝花入金沙江",
+    "basin_km2": 128000
+  },
+  "乌苏里江": {
+    "length_km": 909,
+    "source": "兴凯湖",
+    "mouth": "黑龙江",
+    "basin_km2": 187000,
+    "note": "中俄界河。"
+  },
+  "黄河": {
+    "length_km": 5464,
+    "source": "巴颜喀拉山北麓约古宗列盆地",
+    "mouth": "渤海",
+    "source_elev_m": 4500,
+    "mouth_elev_m": 0,
+    "avg_discharge_m3s": 2571,
+    "basin_km2": 752443,
+    "note": "中国第二长河，世界含沙量最高的河流之一。"
+  },
+  "鸭绿江": {
+    "length_km": 795,
+    "source": "长白山南麓",
+    "mouth": "黄海",
+    "basin_km2": 63000,
+    "note": "中朝界河。"
+  },
+  "黑龙江": {
+    "length_km": 2824,
+    "length_note": "干流（汇合口至入海口）",
+    "source": "石勒喀河与额尔古纳河汇合处",
+    "mouth": "鞑靼海峡",
+    "mouth_elev_m": 0,
+    "avg_discharge_m3s": 10900,
+    "basin_km2": 1855000,
+    "note": "中俄界河；以海拉尔河为源全长约 4,440 km。"
+  },
+  "渭河": {
+    "length_km": 818,
+    "source": "甘肃渭源县鸟鼠山",
+    "mouth": "陕西潼关入黄河",
+    "basin_km2": 134766,
+    "note": "黄河最大支流。"
+  },
+  "瓯江": {
+    "length_km": 388,
+    "source": "浙江龙泉",
+    "mouth": "东海",
+    "basin_km2": 17958,
+    "note": "浙江第二大河。"
+  },
+  "滦河": {
+    "length_km": 877,
+    "source": "河北丰宁巴延屯图古尔山",
+    "mouth": "渤海",
+    "basin_km2": 44600,
+    "note": "引滦入津水源。"
+  },
+  "嫩江": {
+    "length_km": 1370,
+    "source": "大兴安岭伊勒呼里山",
+    "mouth": "松花江",
+    "basin_km2": 282000,
+    "note": "松花江最大支流。"
+  }
+}

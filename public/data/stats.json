@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-15T11:11:24.587Z",
+  "settlements": 917351,
+  "settlementsWithChineseName": 873216,
+  "provinces": 34,
+  "prefectures": 475,
+  "peaks": 4844,
+  "curatedPeaks": 51,
+  "ranges": 30,
+  "riverSegments": 59,
+  "riverGroups": 31,
+  "lakes": 19,
+  "highlights": 165
+}

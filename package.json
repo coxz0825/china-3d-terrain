@@ -1,0 +1,26 @@
+{
+  "name": "china-3d-terrain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "华夏山川 — 中国可拉伸 3D 真实地形图（MapLibre GL JS + Terrarium DEM + 村级地名）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "data:search": "node scripts/build-search.mjs",
+    "data:overlays": "node scripts/build-overlays.mjs",
+    "data:tiles": "node scripts/build-tiles.mjs",
+    "data:build": "node scripts/build-search.mjs && node scripts/build-overlays.mjs && node scripts/build-tiles.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.22.0",
+    "pmtiles": "^4.5.0"
+  },
+  "devDependencies": {
+    "pinyin-pro": "^3.29.5",
+    "playwright-core": "^1.66.0",
+    "vite": "^8.4.3",
+    "vt-pbf": "^3.1.3"
+  }
+}

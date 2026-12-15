@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07111e" />
+    <meta
+      name="description"
+      content="华夏山川：基于真实 DEM 与开放地图数据的中国可拉伸 3D 地形图，支持水平/垂直比例尺、山峰河流高程标注与 91 万居民点村级检索。"
+    />
+    <title>华夏山川 · 中国 3D 地形图</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="map" aria-label="中国三维地形地图"></div>
+
+      <button id="compassBtn" class="compass" type="button" title="点击恢复正北朝上" aria-label="指北针，当前按地图朝向旋转；点击恢复正北朝上">
+        <span id="compassRose" class="compass-rose" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,.13)" stroke-width="1" />
+            <path d="M32 7 38 29 32 34 26 29Z" fill="#f3ce8e" />
+            <path d="M32 57 26 35 32 30 38 35Z" fill="rgba(222,235,248,.34)" />
+            <path d="M32 13v31" stroke="rgba(12,24,40,.55)" stroke-width="0.8" />
+            <path d="M32 16v5" stroke="#172638" stroke-width="1.8" />
+            <circle cx="32" cy="32" r="2.4" fill="#fff6e3" stroke="#1a2a3f" stroke-width="1" />
+            <text x="32" y="14" text-anchor="middle" font-size="8.5" font-weight="700" fill="#172638" font-family="Arial, sans-serif">N</text>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Left: identity, search and layer controls -->
+      <div class="left-stack">
+        <header class="brand glass">
+          <div class="brand-row">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="bm-gold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffe4aa" />
+                    <stop offset="1" stop-color="#d8a355" />
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="29" fill="#0a1728" stroke="url(#bm-gold)" stroke-width="1.5" />
+                <circle cx="32" cy="32" r="23.5" stroke="rgba(255,255,255,.11)" stroke-width="0.8" stroke-dasharray="2 4" />
+                <path d="M8 46.5 21.8 22.5l8.4 13.2L37 27.4l19 19.1" stroke="#f4d9a7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                <path d="m21.8 22.5 4.1 6.8-4.4 2.9-4-4.1z" fill="#fff5df" />
+                <path d="m37 27.4 4.4 6.3-4.2 3.8-4.3-4.6z" fill="#fff5df" />
+                <circle cx="46.8" cy="17.5" r="4.2" fill="#f6c66d" />
+                <path d="M7.5 51.5h49" stroke="rgba(255,255,255,.22)" stroke-width="1" />
+                <path d="M12 47c6-2.2 11-3.4 16-3.4M36 45c6-1.7 11-1.8 16-.8" stroke="rgba(111,208,255,.5)" stroke-width="1" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="brand-copy">
+              <div class="eyebrow">CHINA 3D TERRAIN ATLAS</div>
+              <h1>华夏山川</h1>
+            </div>
+            <div class="brand-actions mobile-only">
+              <button id="mobileScaleToggle" class="icon-btn" type="button" aria-label="打开比例尺与高程面板" aria-expanded="false" title="比例尺与高程">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 14v6M12 11v9M18 14v6" /></svg>
+              </button>
+              <button id="mobileInfoBtn" class="icon-btn" type="button" aria-label="数据与比例尺说明" title="数据说明">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 7.5h.01" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="brand-sub">真实高程 · 可拉伸地形 · 村级定位</p>
+          <div class="brand-stats" aria-label="数据规模">
+            <div><strong id="statSettlements">—</strong><span>居民点</span></div>
+            <div><strong id="statChinese">—</strong><span>中文地名</span></div>
+            <div><strong id="statPeaks">—</strong><span>山峰</span></div>
+            <div><strong id="statRivers">—</strong><span>河流河段</span></div>
+          </div>
+        </header>
+
+        <section class="search-card glass" id="searchCard" aria-label="地名搜索">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.5" /><path d="m16 16 4.2 4.2" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              placeholder="搜索村名 / 拼音，如 小赵庄 或 xiaozhao"
+              aria-label="搜索中国居民点"
+              aria-autocomplete="list"
+              aria-controls="searchResults"
+              aria-expanded="false"
+            />
+            <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
+            </button>
+          </div>
+          <div class="quick-row" id="quickRow" aria-label="精选地点">
+            <button class="quick-chip" type="button" data-highlight="珠穆朗玛峰"><span>▲</span>珠峰</button>
+            <button class="quick-chip" type="button" data-highlight="横断山脉"><span>▲</span>横断山</button>
+            <button class="quick-chip" type="button" data-highlight="长江"><span>≈</span>长江</button>
+            <button class="quick-chip" type="button" data-highlight="黄河"><span>≈</span>黄河</button>
+            <button class="quick-chip" type="button" data-highlight="玉山"><span>▲</span>玉山</button>
+          </div>
+          <div id="searchResults" class="search-results" role="listbox" hidden></div>
+        </section>
+
+        <details class="layer-card glass" id="layerCard" open>
+          <summary class="layer-summary">
+            <span class="summary-title">地图图层</span>
+            <span class="summary-sub">LAYERS &amp; BASEMAP</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+          </summary>
+          <div class="layer-body">
+            <div class="field-label">底图影像</div>
+            <div class="segmented" id="basemapSwitch" role="group" aria-label="底图切换">
+              <button class="seg-btn is-active" type="button" data-basemap="satellite">卫星影像</button>
+              <button class="seg-btn" type="button" data-basemap="street">标准地图</button>
+            </div>
+            <div class="field-label layer-heading">叠加图层</div>
+            <div class="toggle-grid" id="layerToggles">
+              <label class="switch">
+                <input type="checkbox" data-layer="hillshade" checked />
+                <span class="switch-ui"></span>
+                <span class="switch-label"><i class="swatch swatch-shade"></i>地形晕渲</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" data-layer="boundaries" checked />
+                <span class="switch-ui"></span>
+                <span class="switch-label"><i class="swatch swatch-line"></i>行政边界</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" data-layer="mountains" checked />
+                <span class="switch-ui"></span>
+                <span class="switch-label"><i class="swatch swatch-peak"></i>山峰山脉</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" data-layer="rivers" checked />
+                <span class="switch-ui"></span>
+                <span class="switch-label"><i class="swatch swatch-river"></i>河流湖泊</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" data-layer="places" checked />
+                <span class="switch-ui"></span>
+                <span class="switch-label"><i class="swatch swatch-village"></i>城镇村庄</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" data-layer="labels" />
+                <span class="switch-ui"></span>
+                <span class="switch-label"><i class="swatch swatch-label"></i>省域名称</span>
+              </label>
+            </div>
+            <p class="layer-tip">拖拽旋转 · 滚轮缩放 · 右键或双指拖动改变俯仰；点击地图可读取高程。</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Right: scales, point readout and view tools -->
+      <div class="right-stack">
+        <div class="top-actions">
+          <a class="ghost-btn" href="https://github.com/coxz0825/china-3d-terrain" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a9 9 0 0 0-2.85 17.53c.45.08.62-.2.62-.44v-1.72c-2.5.54-3.03-1.06-3.03-1.06-.4-1.05-1-1.33-1-1.33-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.38 2.1.98 2.62.75.08-.58.31-.98.57-1.2-2-.23-4.1-1-4.1-4.45 0-.98.35-1.79.93-2.42-.1-.23-.4-1.15.09-2.4 0 0 .76-.24 2.48.92a8.6 8.6 0 0 1 4.52 0c1.72-1.16 2.48-.92 2.48-.92.49 1.25.18 2.17.09 2.4.58.63.93 1.44.93 2.42 0 3.46-2.11 4.22-4.12 4.44.32.28.61.82.61 1.65v2.45c0 .25.16.53.62.44A9 9 0 0 0 12 3.2Z" /></svg>
+            <span>GitHub</span>
+          </a>
+          <button class="ghost-btn" id="infoBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 7.5h.01" /></svg>
+            <span>数据说明</span>
+          </button>
+        </div>
+
+        <aside class="scale-card glass" id="scaleCard" aria-label="比例尺与高程">
+          <section class="scale-section">
+            <div class="section-heading"><span>水平地面比例尺</span><small>HORIZONTAL</small></div>
+            <div class="scale-bars">
+              <div class="bar-row">
+                <span class="bar-unit">公制</span>
+                <div class="bar-col">
+                  <div class="bar-frame" id="metricFrame">
+                    <div class="scale-bar metric" id="metricBar"></div>
+                    <div class="bar-labels"><span>0</span><span id="metricLabel">—</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-unit">英制</span>
+                <div class="bar-col">
+                  <div class="bar-frame" id="imperialFrame">
+                    <div class="scale-bar imperial" id="imperialBar"></div>
+                    <div class="bar-labels"><span>0</span><span id="imperialLabel">—</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span>名义比例尺</span>
+              <strong id="scaleRatio">1 : —</strong>
+            </div>
+            <div class="span-strip">
+              <div><span>视野东西</span><strong id="spanEW">—</strong></div>
+              <div><span>视野南北</span><strong id="spanNS">—</strong></div>
+            </div>
+          </section>
+
+          <div class="hairline"></div>
+
+          <section class="scale-section">
+            <div class="section-heading"><span>垂直高度比例尺</span><small>VERTICAL</small></div>
+            <div class="vertical-layout">
+              <div class="vertical-gauge" id="verticalGauge" aria-label="垂直标尺">
+                <div class="vg-inner">
+                  <div class="vg-bar" id="verticalBar"></div>
+                  <div class="vg-ticks" id="verticalTicks"></div>
+                </div>
+              </div>
+              <div class="vertical-info">
+                <div class="exag-readout">
+                  <span class="exag-caption">高程拉伸</span>
+                  <div class="exag-number"><strong id="exagValue">2.0</strong><span>×</span></div>
+                </div>
+                <div class="kv-row compact">
+                  <span>垂直比例尺</span>
+                  <strong id="verticalRatio">1 : —</strong>
+                </div>
+                <p class="helper">1× 为真实比例。拉伸仅作用于高程，不改变水平地面比例尺。</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="hairline"></div>
+
+          <section class="scale-section point-section">
+            <div class="section-heading"><span>当前点位</span><small>POINT READOUT</small></div>
+            <div class="point-grid">
+              <div><span>经度</span><strong id="coordLon">—</strong></div>
+              <div><span>纬度</span><strong id="coordLat">—</strong></div>
+              <div class="point-elev"><span>地面高程</span><strong id="coordElev">—</strong></div>
+            </div>
+          </section>
+        </aside>
+
+        <div class="view-dock glass" aria-label="视图工具">
+          <button id="zoomInBtn" type="button" aria-label="放大" title="放大">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+          <button id="zoomOutBtn" type="button" aria-label="缩小" title="缩小">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+          </button>
+          <button id="resetViewBtn" type="button" aria-label="重置视角" title="重置视角">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4" /></svg>
+          </button>
+          <button id="fullscreenBtn" type="button" aria-label="全屏" title="全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom: vertical exaggeration -->
+      <section class="stretch-dock glass" aria-label="地形垂直拉伸">
+        <div class="dock-head">
+          <div class="dock-title">
+            <span class="dock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 18 9.2 9l3.3 5.1L15.2 10 20 18" /><path d="M12 3v5M9.8 5.8 12 3.6l2.2 2.2" /></svg>
+            </span>
+            <span>地形拉伸</span>
+            <small>TERRAIN EXAGGERATION</small>
+          </div>
+          <div class="dock-value"><strong id="exagValueDock">2.0</strong><span>×</span></div>
+        </div>
+        <div class="dock-body">
+          <input id="stretchSlider" type="range" min="0.5" max="8" step="0.1" value="2" aria-label="地形垂直拉伸倍数" />
+          <div class="dock-ticks">
+            <button type="button" data-exag="1">1×</button>
+            <button type="button" data-exag="2" class="is-active">2×</button>
+            <button type="button" data-exag="4">4×</button>
+            <button type="button" data-exag="8">8×</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- Loading veil -->
+      <div id="loadingScreen" class="loading-screen">
+        <div class="loading-contours" aria-hidden="true"></div>
+        <div class="loading-inner">
+          <div class="loading-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="rgba(255,222,164,.5)" stroke-width="1" />
+              <path d="M8 46.5 21.8 22.5l8.4 13.2L37 27.4l19 19.1" stroke="#f4d9a7" stroke-width="2" stroke-linejoin="round" />
+              <path d="m21.8 22.5 4.1 6.8-4.4 2.9-4-4.1z" fill="#fff5df" />
+              <circle cx="46.8" cy="17.5" r="3.5" fill="#f6c66d" />
+            </svg>
+          </div>
+          <div class="loading-eyebrow">CHINA 3D TERRAIN ATLAS</div>
+          <div class="loading-title">正在唤醒山川</div>
+          <p class="loading-sub">加载真实高程、影像底图与村级地名数据…</p>
+          <div class="loading-bar"><span></span></div>
+          <div class="loading-note">真实 DEM 地形 · 约 30 米级源数据 · 917,351 个居民点</div>
+        </div>
+      </div>
+
+      <!-- Info modal -->
+      <div id="infoModal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button class="modal-close" type="button" data-close-modal aria-label="关闭说明">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+          <div class="modal-scroll">
+            <div class="eyebrow">METHOD &amp; DATA</div>
+            <h2 id="modalTitle">数据与比例尺说明</h2>
+            <p class="modal-lead">这是一张以真实高程为骨架、以开放地图为皮肤的中国三维地形图。下面的内容解释它是如何被“拉伸”、如何度量，以及哪些信息是精确的、哪些只是辅助参考。</p>
+
+            <div class="modal-grid">
+              <article>
+                <h3>地形与拉伸</h3>
+                <p>地形来自 <strong>Terrarium DEM</strong>（Mapzen / AWS Open Data，最大缩放级别 15，约 30 米级源数据）。右侧的“地形拉伸”滑杆调节 <strong>垂直夸张倍数</strong>（0.5×–8×）。1× 时高程与水平地面同为真实比例；倍数越高，山体越陡峭，但水平方向的距离与地面比例尺始终保持不变。</p>
+              </article>
+              <article>
+                <h3>水平比例尺</h3>
+                <p>公制与英制比例尺按当前视图中心纬度实时计算，采用 Web 墨卡托投影下的真实地面距离。名义比例尺按 96 DPI 的屏幕像素换算，仅作阅读参考；旋转、俯仰和透视会让屏幕上的视觉比例发生变化。右侧面板同时给出当前画面的视野东西与南北地面跨度。</p>
+              </article>
+              <article>
+                <h3>垂直比例尺</h3>
+                <p>垂直比例尺 = 水平名义比例尺 ÷ 拉伸倍数。右侧竖直标尺显示在当前拉伸倍率下，屏幕上某段像素高度对应的真实地面高度。实际山峰高度以数字标注为准，例如珠穆朗玛峰 8,848.86 m。</p>
+              </article>
+              <article>
+                <h3>地名与行政村</h3>
+                <p><strong>917,351</strong> 个 GeoNames 居民点，其中 <strong>873,216</strong> 个带中文名；可按中文村名开头或拼音开头检索，并直接飞到村庄位置。覆盖包括村庄、自然村、乡镇驻地等，但不等于民政部门公布的行政村名录。</p>
+              </article>
+              <article>
+                <h3>山脉、河流与高程</h3>
+                <p>精选山峰与山脉使用公开资料校核的高度；其余 <strong>4,793</strong> 座山峰来自 GeoNames。河流线来自 Natural Earth 1:10m，河流文字资料为中文公开资料整理；点击山峰、山脉、河流或湖泊可查看对应的高度与属性。</p>
+              </article>
+              <article>
+                <h3>边界与审图提示</h3>
+                <p>行政边界来自阿里云 DataV 开放数据，仅用于地形可视化与位置参照。本图不是官方标准地图，也不构成权威边界或行政区划依据；公开出版、传播或用于行政管理前，请按当地法律法规履行地图审核程序。</p>
+              </article>
+            </div>
+
+            <div class="modal-stats" aria-label="数据源统计">
+              <div><strong id="modalStatSettlements">—</strong><span>居民点</span></div>
+              <div><strong id="modalStatPeaks">—</strong><span>山峰</span></div>
+              <div><strong id="modalStatRivers">—</strong><span>河流河段</span></div>
+              <div><strong id="modalStatRanges">—</strong><span>山脉</span></div>
+            </div>
+
+            <h3 class="modal-subtitle">数据与底图来源</h3>
+            <ul class="source-list">
+              <li><a href="https://maplibre.org/" target="_blank" rel="noopener noreferrer">MapLibre GL JS</a>：开源网页三维地图渲染引擎。</li>
+              <li><a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri World Imagery</a>、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>：卫星影像与街道底图。</li>
+              <li><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Terrain Tiles（Mapzen / AWS Open Data）</a>：Terrarium 高程瓦片。</li>
+              <li><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>（CC BY 4.0）：居民点与部分山峰。</li>
+              <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>：1:10m 河流与湖泊。</li>
+              <li><a href="https://datav.aliyun.com/portal/school/atlas/area_selector" target="_blank" rel="noopener noreferrer">阿里云 DataV</a>：省级、地市级行政边界。</li>
+              <li><a href="https://github.com/modood/Administrative-divisions-of-China" target="_blank" rel="noopener noreferrer">Administrative-divisions-of-China</a>：地级行政区中文名称对照。</li>
+              <li>公开地理资料（政府网站、百科条目等）：精选山峰、山脉与河流属性校核。不同来源的高程可能有数米差异。</li>
+            </ul>
+            <p class="modal-foot">项目源码与问题反馈：<a href="https://github.com/coxz0825/china-3d-terrain" target="_blank" rel="noopener noreferrer">github.com/coxz0825/china-3d-terrain</a></p>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="noscript">需要启用 JavaScript 才能查看三维地形。</div>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
